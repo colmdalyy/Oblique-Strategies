@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid display: sample layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 40px;
+            font-family: Helvetica, Arial, sans-serif;
+            background-color: #BA0021;
+        }
+
+        h1 {
+            padding: 8px 0;
+            font-size: 80px;
+            letter-spacing: -0.02em;
+          text-align: center;
+          transition: color 0.4s ease;
+        }
+
+    
+        .grid-container {
+            margin: 16px 0 40px 0;
+            display: grid;
+            column-gap: 20px;
+            row-gap: 50px;
+      
+        }
+
+        .grid-item-featured {
+          padding: 8px;
+         
+      
+          min-height: 300px;
+
+        }
+
+
+        .grid-item {
+            display: flex;
+            padding: 8px;
+            margin-top: 10px;
+            margin-right: 40px;
+            margin-left: 40px;
+            background-color: rgb(255, 209, 226);
+            min-height: 150px;
+            background-color: #FFFACD;
+            border-radius: 50px; 
+            overflow: hidden; 
+            border: 3px solid black;
+            font-size: 40px;
+            justify-content: center; 
+            align-items: center;     
+            text-align: center;
+            transition: transform 0.1s ease;
+      
+      
+  
+        }
+    
+    .grid-item:hover {
+      transform: scale(1.02);
+      
+    }
+    
+    
+        .more-news {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(1fr, 1fr);
+
+        }
+
+        .more-news>.featured {
+            grid-column-start: 1;
+            grid-column-end: 3;
+            
+            grid-row-start: 1;
+            grid-row-end: 4;
+            min-height: 400px;
+        }
+
+       
+
+        .container  {
+          display: flex;
+            padding: 50px;
+            margin-top: 30px;
+            margin-right:70px;
+            margin-left:70px;
+            background-color: rgb(255, 209, 226);
+            min-height: 150px;
+            background-color: #FFFACD;
+            border-radius: 40px; 
+            overflow: hidden; 
+            border: 3px solid black;
+            font-size: 20px;
+            justify-content: center; 
+            align-items: center;     
+            text-align: center;
+            transition:;
+            
+      
+        }
+    
+    
+           
+        
+    </style>
+</head>
+
+<body>
+    <h1 id="colorText">Brian Eno's Oblique Strategies</h1>
+    <section class="grid-container more-news">
+        <div class="grid-item featured" id="interactive-box">Click to reveal card!</div>
+        
+    </section>
+  
+    <section class="container">
+    This is a digitized version of Brian Eno and Peter Schmidt's Oblique Strategies. Click the box to generate an aphorism to help you think outside the box.
+        
+    </section>
+
+
+   <body id="btn"></body> 
+  
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  
+  <script>
+
+    
+
+    // STEP 2: Call confetti() with options. Uncomment to try.
+    // Options are key: value pairs. Find the keys in the docs: https://github.com/catdad/canvas-confetti
+
+
+    // button.addEventListener('click', function() {
+    //     confetti({
+    //         particleCount: 300,          // how many pieces
+    //         spread: 120,                 // how wide, in degrees
+    //         colors: ['red', 'blue'],
+    //         origin: { x: 0.5, y: 0.5 }   // start point, 0 to 1
+    //     });
+    // });
+
+    
+    // STEP 3: Letters instead of confetti.
+    const size = 4;
+
+    // Letters ignore colors, so each one gets its own color and font.
+    const letterA = confetti.shapeFromText({ text: '.', scalar: size, color: 'red', fontFamily: 'Times' });
+    const letterB = confetti.shapeFromText({ text: '.', scalar: size, color: 'blue', fontFamily: 'Arial' });
+    const letterC = confetti.shapeFromText({ text: '.', scalar: size, color: 'green', fontFamily: 'Courier' });
+
+    btn.addEventListener('click', function() {
+        confetti({
+            shapes: [letterA, letterB, letterC],
+            scalar: size,        // size multiplier
+            particleCount: 100,
+            spread: 300,         // full circle
+            ticks: 50          // how long they stay
+        });
+    });
+
+</script>
+
+  
+
+  <script>
+    var btn = document.querySelector("#btn");
+
+    const messages = [
+      "(Organic) Machinery.",
+      "A line has two sides.",
+      "A very small object; Its centre.",
+      "Abandon Desire.",
+      "Abandon normal instructions.",
+      "Accept advice.",
+      "Accretion.",
+      "Adding on.",
+      "Allow an easement.",
+      "Always give yourself credit for having more than personality.",
+      "Always the first steps.",
+      "Animal noises.",
+      "Are there sections? Consider transitions.",
+      "Ask a computer program to repeat your last action.",
+      "Ask people to work against their better judgement.",
+      "Ask your body.",
+      "Assemble some of the elements in a group and treat the group.",
+      "Back up a few steps. What else could you have done?",
+      "Balance the consistency principle with the in-consistency principle.",
+      "Be dirty.",
+      "Be extravagant.",
+      "Be less critical more often.",
+      "Breathe more deeply.",
+      "Build bridges.",
+      "Burn bridges",
+      "Call your mother and ask her what to do.",
+      "Cascades.",
+      "Change ambiguities to specifics.",
+      "Change specifics to ambiguities.",
+      "Change instrument roles.",
+      "Change nothing and continue with immaculate consistency.",
+      "Children's voices singing.",
+      "Cluster analysis.",
+      "Consider different fading systems.",
+      "Consider transitions.",
+      "Consult Other Promising sources.",
+      "Consult other unpromising sources.",
+      "Convert a melodic element into a rhythmic element.",
+      "Courage!",
+      "Cut a vital connection.",
+      "Cut a virtual connection",
+      "Decorate, decorate.",
+      "Define an area as 'safe' and use it as an anchor.",
+      "Describe the landscape in which this belongs.",
+      "Destroy nothing.",
+      "Destroy the most important thing.",
+      "Discard an axiom.",
+      "Disciplined self-indulgence.",
+      "Disconnect from desire.",
+      "Discover the recipies you are using and abandon them.",
+      "Discover your formulas and abandon them.",
+      "Display your talent.",
+      "Distorting time.",
+      "Do nothing for long as possible.",
+      "Do something boring.",
+      "Do something sudden, destructive and unpredictable.",
+      "Do the last thing first.",
+      "Do the washing up.",
+      "Do the words need changing?",
+      "Do we need holes?",
+      "Don't avoid what is easy.",
+      "Don't be afraid of things because they're easy to do.",
+      "Don't be frightened of cliches.",
+      "Don't break the silence.",
+      "Don't stress one thing more than another.",
+      "Emphasize differences.",
+      "Emphasize repititions.",
+      "Emphasize the flaws.",
+      "Faced with a choice, do both!",
+      "Feed the recording back out of the medium.",
+      "Feedback recordings into an acoustic situation.",
+      "Fill every beat with something.",
+      "First work alone, then work in unusual pairs.",
+      "From nothing to more nothing.",
+      "Get your neck massaged.",
+      "Ghost echoes.",
+      "Give the game away.",
+      "Give way to your worst impulses.",
+      "Go outside. Shut the door.",
+      "Go slowly all the way round the outside.",
+      "Go to an extreme, move back to a more comfortable place.",
+      "How would someone else do it?",
+      "How would you explain this to your parents?",
+      "How would you have done it?",
+      "Humanize something that is free of error.",
+      "Idiot glee.",
+      "Imagine the music as a series of disconnected events.",
+      "In total darkness.",
+      "In a very large room, very quietly.",
+      "Infinitesimal gradations.",
+      "Instead of changing the thing, change the world around it.",
+      "Credibility of intentions.",
+      "Nobility of intentions.",
+      "Humility of intentions.",
+      "Is it finished?",
+      "Is something missing?",
+      "Is the intonation correct?",
+      "Is the style right?",
+      "Is the tuning appropriate?",
+      "It is quite possible (after all).",
+      "it is simply a matter of work.",
+      "Just carry on.",
+      "Left channel, right channel, centre channel.",
+      "List the qualities it has. List those you'd like.",
+      "Listen in total darkness.",
+      "Listen in a very large room, very quietly.",
+      "Listen to the quiet voice.",
+      "Look at a very small object, look at its centre,",
+      "Look at the order in which you do things.",
+      "Look closely at the most embarrassing details and amplify.",
+      "Lost in useless territoy.",
+      "Lowest common denominator check: single beat; single note; single riff.",
+      "Magnify the most difficult details.",
+      "Make a blank valuable by putting it in an exquisite frame.",
+      "Make a sudden, destructive unpredictable action. Incorporate.",
+      "Make an exhaustive list of everything you might do an do the last thing on the list.",
+      "Make it more sensual.",
+      "Make it more banal.",
+      "Make what's perfect more human.",
+      "Mechanize something idiosyncratic.",
+      "Move towards the impossible.",
+      "Move towards the unimportant.",
+      "Mute and continue.",
+      "Not building a wall but making a brick.",
+      "Once the search is in progress, something will be found.",
+      "Only a part, not the whole.",
+      "Only one element of each kind.",
+      "Overtly resist change.",
+      "Pay attention to the distractions.",
+      "Picture of a man spolighted.",
+      "Put in earpklugs.",
+      "Question the heroic approach.",
+      "Rearrange.",
+      "Remember those quiet evenings.",
+      "Remove a restriction.",
+      "Remove ambiguities and convert to specifics.",
+      "Remove spicifics and convert to ambiguities.",
+      "Remove the middle, extend the edges.",
+      "Repitition is a form of change.",
+      "Retrace your steps.",
+      "Revaluation (a warm feeling).",
+      "Reverse.",
+      "Short circuit.",
+      "Shut the door and listen from outside.",
+      "Simple Subtraction.",
+      "Simply a matter of work.",
+      "Slow preparation, fast excecution.",
+      "Spectrum analysis.",
+      "State the problem in words as simple as possible.",
+      "Steal a solution.",
+      "Take a break.",
+      "Take away as much mystery as possible. What is left?",
+      "Take away the elements in order of apparent non-importance.",
+      "Take away the important parts.",
+      "Tape your mouth.",
+      "The inconsistency principle.",
+      "The most important thing is the thing most easily forgotten.",
+      "The tape is now the music.",
+      "Think inside the work.",
+      "Think outside the work.",
+      "Think of the radio.",
+      "Tidy up.",
+      "Towards the insignificant.",
+      "Trust in the you of now.",
+      "Try faking it.",
+      "Turn it upside down.",
+      "Twist the spine.",
+      "Use 'unqualified' people.",
+      "Use an old idea.",
+      "Use an unacceptable color.",
+      "Use cliches.",
+      "Use fewer notes.",
+      "Use filters.",
+      "Use something nearby as a model.",
+      "Use your own ideas.",
+      "Voice your suspicions.",
+      "Water.",
+      "Fire.",
+      "Earth.",
+      "Wind.",
+      "Heart.",
+      "What are the sections sections of?",
+      "What context would look right?",
+      "What do you do? Now, what do you do best?",
+      "What else is this like?",
+      "What is the reality of the situation?",
+      "What is the simplest solution?",
+      "What mistakesdid you make last time?",
+      "What most recently impressed you?",
+      "What to increase? What to reduce? What to maintain?",
+      "What were the branch points in the evolution of this entity?",
+      "What were you really thinking about just now? Incorporate.",
+      "What would make this really succesful?",
+      "What would your closest friend do?",
+      "What wouldn't you do? Do that.",
+      "When is it for? Who is it for?",
+      "Where is the edge?",
+      "Which parts can be grouped?",
+      "Who would make this really successful?",
+      "Work at a different speed.",
+      "Would anyone want it?",
+      "You are an engineer.",
+      "You can only make one dot at a time.",
+      "You don't have to be ashamed of using your own ideas.",
+      "Your mistake was a hidden intention."
+
+
+    ];
+
+    let currentIndex = 0;
+    const gridItem = document.getElementById("interactive-box");
+
+    
+    gridItem.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * messages.length);
+gridItem.textContent = messages[randomIndex];
+    });
+
+    btn.addEventListener("click", function () {
+      var r = Math.floor(Math.random() * 256);
+      var g = Math.floor(Math.random() * 256);
+      var b = Math.floor(Math.random() * 256);
+      document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    });
+    
+    const textElement = document.getElementById('colorText');
+  let canChange = true;
+
+window.addEventListener('mousemove', () => {
+  if (!canChange) return;
+
+  
+  const randomHex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+  textElement.style.color = randomHex;
+
+  canChange = false;
+  setTimeout(() => {
+    canChange = true;
+  }, 100);
+});
+    
+
+
+    
+  
+ 
+
+</script>
+
+</html>
